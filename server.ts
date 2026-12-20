@@ -12,6 +12,12 @@ const PORT = Number(process.env.PORT) || 3000;
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQ = 60;
 const MAX_RATE_KEYS = 5000;
+const ALLOWED_ORIGINS = new Set(
+  (process.env.CORS_ORIGINS || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+);
 
 // Bounded in-memory rate limiter (zero leak under 1,000+ concurrent users on 2GB RAM)
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
@@ -43,7 +49,7 @@ function rateLimit(req: Request, res: Response, next: NextFunction): void {
   next();
 }
 
-// Zero-dependency gzip compression for JSON & text responses (slashes VPS bandwidth for 1,000+ users)
+// Zero-dependency gzip compression for JSON & text responses (slashes VPS bandwidth for 1,000+ users on 2GB RAM)
 function gzipJson(req: Request, res: Response, payload: unknown, status = 200): void {
   const body = Buffer.from(JSON.stringify(payload), 'utf8');
   const accept = req.headers['accept-encoding'] || '';
@@ -70,13 +76,30 @@ app.use((_req, res, next) => {
   res.setHeader('Referrer-Policy', 'no-referrer');
   next();
 });
+
+// The browser UI and API are hosted on separate origins when using GitHub Pages.
+app.use((req: Request, res: Response, next: NextFunction) => {
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  if (req.method === 'OPTIONS') {
+    res.status(204).end();
+    return;
+  }
+  next();
+});
+
 app.use(express.json({ limit: '1mb' }));
 
 app.get('/api/health', (_req: Request, res: Response) => {
   res.json({ ok: true });
 });
 
-// Fetch ALL live models A-to-Z for a provider using the user's own API key (POST keeps key out of URLs/logs)
+// Fetch live models using the user's own API key (POST keeps key out of URLs/logs).
 app.post('/api/ai/models', rateLimit, async (req: Request, res: Response) => {
   try {
     const provider = typeof req.body?.provider === 'string' ? req.body.provider : 'google';
@@ -96,7 +119,7 @@ app.post('/api/ai/models', rateLimit, async (req: Request, res: Response) => {
   }
 });
 
-// Stateless 1-to-3 AI Orchestrator endpoint (STRICT BYOK: every enabled slot MUST have its own API key)
+// Stateless 1-to-3 AI Orchestrator endpoint (strict BYOK — each enabled slot must have its own API key).
 app.post('/api/ai/team', rateLimit, async (req: Request, res: Response) => {
   try {
     const { results, mode } = await runAiTeam(req.body ?? {});
