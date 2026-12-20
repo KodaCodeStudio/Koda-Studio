@@ -11,4 +11,4 @@ services:
       - key: NODE_ENV
         value: production
       - key: CORS_ORIGINS
-        value: https://rafyvoidex-alt.github.io
+        value: https://kodacodestudio.github.io,https://rafyvoidex-alt.github.io
