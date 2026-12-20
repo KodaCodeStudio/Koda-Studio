@@ -6,6 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // A project site is served from /Koda-Studio/, not from the domain root.
+    // Keep the normal root base for local development and non-Pages hosting.
+    base: process.env.GITHUB_PAGES === 'true' ? '/Koda-Studio/' : '/',
     plugins: [
       react(),
       tailwindcss(),
