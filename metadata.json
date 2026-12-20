@@ -1,0 +1,6 @@
+{
+  "name": "Koda Studio",
+  "description": "Fast AI code studio with multi-language syntax highlighting, live website preview, integrated terminal, ZIP project export, and real-time AI debugging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
