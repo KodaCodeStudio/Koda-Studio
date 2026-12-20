@@ -7,6 +7,21 @@ import type {
 } from '../types/ide';
 import type { ModelOption } from './providers';
 
+// GitHub Pages hosts the static UI only. Point this at the separately deployed
+// Node API (for example, the Render service described in render.yaml).
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '');
+const IS_KODA_GITHUB_PAGES =
+  import.meta.env.PROD && import.meta.env.BASE_URL.startsWith('/Koda-Studio/');
+
+function apiEndpoint(path: string): string {
+  if (IS_KODA_GITHUB_PAGES && !API_BASE_URL) {
+    throw new Error(
+      'Koda Studio AI is not connected yet. Deploy the API service, then set the GitHub Actions repository variable VITE_API_BASE_URL to its HTTPS URL and redeploy.'
+    );
+  }
+  return `${API_BASE_URL}${path}`;
+}
+
 export function cleanApiKey(raw: string): string {
   let key = (raw || '')
     .replace(/[\u200B-\u200D\u2060\uFEFF]/g, '')
@@ -54,7 +69,7 @@ export async function requestAiTeam(
     ...s,
     apiKey: cleanApiKey(s.apiKey),
   }));
-  const res = await fetch('/api/ai/team', {
+  const res = await fetch(apiEndpoint('/api/ai/team'), {
     method: 'POST',
     signal,
     headers: { 'Content-Type': 'application/json' },
@@ -76,7 +91,7 @@ export async function fetchProviderModels(params: {
   apiKey: string;
   baseUrl?: string;
 }): Promise<ModelOption[]> {
-  const res = await fetch('/api/ai/models', {
+  const res = await fetch(apiEndpoint('/api/ai/models'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
