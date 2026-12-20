@@ -1118,6 +1118,12 @@ export default function App() {
             >
               <FolderOpen className="h-4 w-4" />
             </button>
+            <img
+              src={`${import.meta.env.BASE_URL}favicon.svg`}
+              alt=""
+              aria-hidden="true"
+              className="h-6 w-6 shrink-0 rounded-md"
+            />
             <span className="truncate text-[14px] font-bold tracking-tight whitespace-nowrap bg-gradient-to-r from-blue-600 via-cyan-600 to-indigo-600 bg-clip-text text-transparent dark:from-cyan-400 dark:via-blue-400 dark:to-indigo-400">
               Koda Studio
             </span>

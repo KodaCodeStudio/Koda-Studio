@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 300" role="img" aria-labelledby="title desc">
+  <title id="title">Koda Studio</title>
+  <desc id="desc">Koda Studio — Code, Build, Innovate.</desc>
+  <defs>
+    <linearGradient id="kg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20d7ff"/><stop offset=".48" stop-color="#4169ff"/><stop offset="1" stop-color="#bd39ff"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#25c7f5"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a855f7"/><stop offset=".55" stop-color="#5667ff"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(24 24)">
+    <rect x="0" y="0" width="252" height="252" rx="58" fill="#090d1b" stroke="#26344f" stroke-width="3"/>
+    <path d="M64 53h50v63l68-63h60l-87 78 93 91h-66l-68-68v68H64z" fill="url(#kg)"/>
+    <path d="M83 111l22 19-22 19m54-38-22 38m42-38-22 19 22 19" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M28 159c61-72 158-106 214-79 34 16 20 58-19 87-45 34-132 49-184 31" fill="none" stroke="url(#orbit)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M213 34l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="#b9a6ff"/>
+  </g>
+  <g font-family="Inter,Arial,sans-serif">
+    <text x="324" y="145" font-size="104" font-weight="750" letter-spacing="-5" fill="#f8fafc">Koda <tspan fill="url(#word)">Studio</tspan></text>
+    <text x="330" y="205" font-size="30" font-weight="500" letter-spacing="9" fill="#b9c5dc">CODE  •  BUILD  •  INNOVATE</text>
+    <path d="M330 238h625" stroke="url(#orbit)" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

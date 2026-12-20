@@ -9,6 +9,12 @@ export default defineConfig(() => {
     // A project site is served from /Koda-Studio/, not from the domain root.
     // Keep the normal root base for local development and non-Pages hosting.
     base: process.env.GITHUB_PAGES === 'true' ? '/Koda-Studio/' : '/',
+    // Production ships a minified bundle without source maps. This reduces
+    // accidental source disclosure, but browser-delivered JavaScript is never secret.
+    build: {
+      minify: 'esbuild',
+      sourcemap: false,
+    },
     plugins: [
       react(),
       tailwindcss(),
